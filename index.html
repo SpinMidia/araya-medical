@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Araya Medical — Fornecimento de produtos e insumos médico-hospitalares com entrega expressa 24/7. ANVISA. 19 anos de experiência." />
+  <title>Araya Medical | Produtos e Insumos Médico-Hospitalares</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:    { DEFAULT: '#0a1f44', light: '#0d2a5c', dark: '#071530' },
+            teal:    { DEFAULT: '#00b4d8', dark: '#0096b7', light: '#48cae4' },
+            medical: { DEFAULT: '#0077b6', light: '#0096c7' },
+            gold:    { DEFAULT: '#f4a620', dark: '#e09515', light: '#f7bc4f' },
+            ink:     '#1a1a2e',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-family: 'Inter', system-ui, sans-serif; }
+    body { color: #1a1a2e; background: #ffffff; overflow-x: hidden; }
+
+    /* Smooth focus */
+    :focus-visible { outline: 2px solid #00b4d8; outline-offset: 3px; }
+
+    /* Sticky header shadow transition */
+    #main-header { transition: box-shadow 0.25s ease, background 0.25s ease; }
+    #main-header.scrolled { box-shadow: 0 2px 20px rgba(10,31,68,0.12); }
+
+    /* Hero overlay */
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(10,31,68,0.88) 0%, rgba(0,119,182,0.55) 100%);
+    }
+
+    /* Medical cross pattern (subtle) */
+    .cross-pattern {
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(10,31,68,0.04) 38px, rgba(10,31,68,0.04) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 38px, rgba(10,31,68,0.04) 38px, rgba(10,31,68,0.04) 40px);
+    }
+
+    /* Stat counter pulse */
+    @keyframes pulse-soft { 0%,100%{ opacity:1; } 50%{ opacity:.75; } }
+    .stat-icon { animation: pulse-soft 3s ease-in-out infinite; }
+
+    /* Floating WA button */
+    .wa-float { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .wa-float:hover { transform: scale(1.08); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+
+    /* Product card hover */
+    .product-card { transition: box-shadow 0.25s ease, transform 0.25s ease; }
+    .product-card:hover { box-shadow: 0 12px 40px rgba(10,31,68,0.14); transform: translateY(-4px); }
+
+    /* Diff block hover */
+    .diff-block { transition: box-shadow 0.25s ease, transform 0.25s ease; }
+    .diff-block:hover { box-shadow: 0 10px 36px rgba(10,31,68,0.1); transform: translateY(-3px); }
+
+    /* Testimonial card */
+    .testimonial-card { border-top: 4px solid #f4a620; }
+
+    /* Nav link underline */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 0; height: 2px;
+      background: #00b4d8;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* Mobile menu */
+    #mobile-menu { transition: max-height 0.3s ease, opacity 0.3s ease; }
+    #mobile-menu.hidden { max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open  { max-height: 600px; opacity: 1; }
+
+    /* Form inputs */
+    .form-input:focus { border-color: #00b4d8; box-shadow: 0 0 0 3px rgba(0,180,216,0.15); }
+
+    /* Badge */
+    .anvisa-badge {
+      background: rgba(244,166,32,0.15);
+      border: 1px solid rgba(244,166,32,0.4);
+      color: #f4a620;
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* Cert box */
+    .cert-box { border-top: 3px solid #0a1f44; transition: box-shadow 0.2s ease; }
+    .cert-box:hover { box-shadow: 0 8px 28px rgba(10,31,68,0.12); }
+
+    /* Prefers reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* Scrollbar (webkit) */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f0f4f8; }
+    ::-webkit-scrollbar-thumb { background: #0a1f44; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+  TOP BAR
+============================================================ -->
+<div class="bg-navy text-white text-xs py-2 px-4 z-50 relative">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-y-1">
+
+    <!-- Left: phone + email -->
+    <div class="flex items-center gap-4 flex-wrap">
+      <a href="tel:+551148580487" class="flex items-center gap-1.5 hover:text-teal transition-colors cursor-pointer" aria-label="Telefone">
+        <i data-lucide="phone" class="w-3.5 h-3.5 text-teal flex-shrink-0"></i>
+        <span>+55 (11) 4858-0487</span>
+      </a>
+      <a href="mailto:contato@arayamedical.com" class="flex items-center gap-1.5 hover:text-teal transition-colors cursor-pointer" aria-label="E-mail">
+        <i data-lucide="mail" class="w-3.5 h-3.5 text-teal flex-shrink-0"></i>
+        <span>contato@arayamedical.com</span>
+      </a>
+    </div>
+
+    <!-- Right: LinkedIn + ANVISA badge -->
+    <div class="flex items-center gap-3">
+      <a href="#" class="hover:text-teal transition-colors cursor-pointer" aria-label="LinkedIn">
+        <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+      </a>
+      <span class="anvisa-badge px-2 py-0.5 rounded font-semibold uppercase tracking-wider">
+        Fornecedor Homologado ANVISA
+      </span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+  HEADER / NAV
+============================================================ -->
+<header id="main-header" class="sticky top-0 z-40 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 cursor-pointer flex-shrink-0" aria-label="Araya Medical — Início">
+        <div class="bg-navy rounded-md px-3 py-2 flex items-center gap-2">
+          <i data-lucide="cross" class="w-5 h-5 text-teal flex-shrink-0"></i>
+          <span class="text-white font-bold text-sm sm:text-base tracking-wide leading-none">ARAYA<br><span class="text-teal text-xs font-semibold tracking-widest">MEDICAL</span></span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Navegação principal">
+        <a href="#home"           class="nav-link text-navy font-medium text-sm hover:text-teal transition-colors cursor-pointer">Home</a>
+        <a href="#sobre"          class="nav-link text-navy font-medium text-sm hover:text-teal transition-colors cursor-pointer">Sobre Nós</a>
+        <a href="#produtos"       class="nav-link text-navy font-medium text-sm hover:text-teal transition-colors cursor-pointer">Produtos</a>
+        <a href="#certificacoes"  class="nav-link text-navy font-medium text-sm hover:text-teal transition-colors cursor-pointer">Certificações</a>
+        <a href="#contato"        class="nav-link text-navy font-medium text-sm hover:text-teal transition-colors cursor-pointer">Contato</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <a href="https://wa.me/5511485804877?text=Olá%2C%20gostaria%20de%20solicitar%20um%20orçamento." target="_blank" rel="noopener"
+         class="hidden lg:flex items-center gap-2 bg-gold text-navy font-semibold text-sm px-5 py-2.5 rounded-md hover:bg-gold-dark transition-colors cursor-pointer">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        Solicitar Orçamento
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-toggle" class="lg:hidden p-2 rounded-md text-navy hover:bg-gray-100 transition-colors cursor-pointer" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" class="w-6 h-6" id="menu-icon-open"></i>
+        <i data-lucide="x"    class="w-6 h-6 hidden" id="menu-icon-close"></i>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white" aria-hidden="true">
+    <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1" aria-label="Navegação mobile">
+      <a href="#home"          class="text-navy font-medium py-2.5 border-b border-gray-50 hover:text-teal transition-colors cursor-pointer">Home</a>
+      <a href="#sobre"         class="text-navy font-medium py-2.5 border-b border-gray-50 hover:text-teal transition-colors cursor-pointer">Sobre Nós</a>
+      <a href="#produtos"      class="text-navy font-medium py-2.5 border-b border-gray-50 hover:text-teal transition-colors cursor-pointer">Produtos</a>
+      <a href="#certificacoes" class="text-navy font-medium py-2.5 border-b border-gray-50 hover:text-teal transition-colors cursor-pointer">Certificações</a>
+      <a href="#contato"       class="text-navy font-medium py-2.5 hover:text-teal transition-colors cursor-pointer">Contato</a>
+      <a href="https://wa.me/5511485804877" target="_blank" rel="noopener"
+         class="mt-3 flex items-center justify-center gap-2 bg-gold text-navy font-semibold px-5 py-3 rounded-md cursor-pointer">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        Solicitar Orçamento
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+  HERO SECTION
+============================================================ -->
+<section id="home" class="relative min-h-[92vh] flex items-center overflow-hidden">
+
+  <!-- Background image -->
+  <div class="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1920&q=80"
+      alt="Hospital environment — medical supplies"
+      class="w-full h-full object-cover object-center"
+      loading="eager"
+    />
+    <div class="absolute inset-0 hero-overlay"></div>
+    <!-- Subtle diagonal stripe overlay -->
+    <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 40px);"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div class="max-w-3xl">
+
+      <!-- Eyebrow -->
+      <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full mb-6 backdrop-blur-sm">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold"></i>
+        Desde 2018 · Parceiro OSS · 80+ Unidades
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] mb-6">
+        Produtos e Insumos<br />
+        <span class="text-teal">Médico-Hospitalares</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-white/85 font-light leading-relaxed mb-10 max-w-2xl">
+        Fornecimento ágil e confiável para hospitais, clínicas e laboratórios em todo o Brasil.
+        Entregamos inclusive em caráter de urgência — 24 horas por dia, 7 dias por semana.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-4 mb-12">
+        <a href="#contato"
+           class="inline-flex items-center gap-2 bg-teal text-white font-semibold px-7 py-3.5 rounded-md hover:bg-teal-dark transition-colors cursor-pointer text-base shadow-lg">
+          <i data-lucide="file-text" class="w-5 h-5"></i>
+          Solicitar Catálogo
+        </a>
+        <a href="https://wa.me/5511485804877?text=Olá%2C%20gostaria%20de%20falar%20com%20um%20consultor." target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 border-2 border-white text-white font-semibold px-7 py-3.5 rounded-md hover:bg-white hover:text-navy transition-colors cursor-pointer text-base">
+          <i data-lucide="headphones" class="w-5 h-5"></i>
+          Falar com Consultor
+        </a>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="flex flex-wrap gap-5">
+        <div class="flex items-center gap-2 text-white/90 text-sm font-medium">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
+          Entrega 24h
+        </div>
+        <div class="flex items-center gap-2 text-white/90 text-sm font-medium">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
+          Certificação ANVISA
+        </div>
+        <div class="flex items-center gap-2 text-white/90 text-sm font-medium">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
+          19 Anos de Experiência
+        </div>
+        <div class="flex items-center gap-2 text-white/90 text-sm font-medium">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
+          Frota Própria
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/50 text-xs animate-bounce">
+    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+  </div>
+</section>
+
+<!-- ============================================================
+  TRUST BAR
+============================================================ -->
+<section class="bg-navy py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+
+      <div class="flex flex-col items-center gap-2">
+        <i data-lucide="building-2" class="w-8 h-8 text-teal stat-icon" style="animation-delay:0s;"></i>
+        <div class="text-4xl font-extrabold text-white">80<span class="text-gold">+</span></div>
+        <div class="text-white/70 text-sm font-medium">Unidades Atendidas</div>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <i data-lucide="calendar-check" class="w-8 h-8 text-teal stat-icon" style="animation-delay:0.4s;"></i>
+        <div class="text-4xl font-extrabold text-white">19<span class="text-gold">+</span></div>
+        <div class="text-white/70 text-sm font-medium">Anos de Mercado</div>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <i data-lucide="clock" class="w-8 h-8 text-teal stat-icon" style="animation-delay:0.8s;"></i>
+        <div class="text-4xl font-extrabold text-white">24<span class="text-teal text-2xl">/7</span></div>
+        <div class="text-white/70 text-sm font-medium">Atendimento Contínuo</div>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <i data-lucide="scan-line" class="w-8 h-8 text-teal stat-icon" style="animation-delay:1.2s;"></i>
+        <div class="text-4xl font-extrabold text-white">100<span class="text-gold">%</span></div>
+        <div class="text-white/70 text-sm font-medium">Rastreado</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  ABOUT SECTION
+============================================================ -->
+<section id="sobre" class="py-20 lg:py-28 bg-white cross-pattern">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 xl:gap-20 items-center">
+
+      <!-- Image -->
+      <div class="relative order-2 lg:order-1">
+        <div class="rounded-2xl overflow-hidden shadow-2xl">
+          <img
+            src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80"
+            alt="Profissionais de saúde em ambiente hospitalar"
+            class="w-full h-auto object-cover aspect-[4/3]"
+            loading="lazy"
+          />
+        </div>
+        <!-- Floating accent card -->
+        <div class="absolute -bottom-5 -right-5 bg-navy text-white rounded-xl p-4 shadow-xl hidden sm:block">
+          <div class="text-2xl font-extrabold">2018</div>
+          <div class="text-xs text-teal font-semibold">Fundação da Araya Medical</div>
+        </div>
+        <!-- Gold line accent -->
+        <div class="absolute -top-3 -left-3 w-24 h-24 border-t-4 border-l-4 border-gold rounded-tl-xl hidden sm:block"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="order-1 lg:order-2">
+        <div class="inline-flex items-center gap-2 text-teal text-sm font-semibold uppercase tracking-widest mb-4">
+          <i data-lucide="info" class="w-4 h-4"></i>
+          Quem Somos
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy leading-tight mb-6">
+          Experiência e Agilidade a Serviço da Saúde
+        </h2>
+        <p class="text-gray-600 leading-relaxed mb-5 text-base">
+          Fundada em 2018, a <strong class="text-navy">Araya Medical</strong> nasceu da parceria estratégica com a <strong class="text-navy">Araya Express</strong> e da missão de garantir o abastecimento confiável de produtos médico-hospitalares para unidades de saúde em todo o Brasil.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-8 text-base">
+          Com mais de <strong class="text-navy">19 anos de experiência acumulada</strong> e atuação junto a OSS (Organizações Sociais de Saúde), atendemos mais de 80 unidades de saúde em todo o território nacional — sempre com velocidade, rastreabilidade e compromisso.
+        </p>
+
+        <!-- Checkmarks -->
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-gray-700 font-medium">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-teal/10 flex items-center justify-center">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-teal"></i>
+            </span>
+            Logística própria — motos, carros, vans e caminhões
+          </li>
+          <li class="flex items-center gap-3 text-gray-700 font-medium">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-teal/10 flex items-center justify-center">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-teal"></i>
+            </span>
+            Entrega emergencial disponível 24 horas por dia
+          </li>
+          <li class="flex items-center gap-3 text-gray-700 font-medium">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-teal/10 flex items-center justify-center">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-teal"></i>
+            </span>
+            Produtos certificados e registrados na ANVISA
+          </li>
+          <li class="flex items-center gap-3 text-gray-700 font-medium">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-teal/10 flex items-center justify-center">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-teal"></i>
+            </span>
+            Atendimento personalizado e suporte dedicado
+          </li>
+        </ul>
+
+        <a href="#contato"
+           class="inline-flex items-center gap-2 bg-navy text-white font-semibold px-6 py-3 rounded-md hover:bg-navy-light transition-colors cursor-pointer">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          Nossa História Completa
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  PRODUCTS SECTION
+============================================================ -->
+<section id="produtos" class="py-20 lg:py-28 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 text-teal text-sm font-semibold uppercase tracking-widest mb-4">
+        <i data-lucide="package" class="w-4 h-4"></i>
+        Portfólio
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mb-4">Nossos Produtos e Insumos</h2>
+      <p class="text-gray-500 text-base leading-relaxed">
+        Linha completa de materiais médico-hospitalares com rastreabilidade e certificação para suprir sua demanda com agilidade.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+
+      <!-- Card template repeated -->
+      <article class="product-card bg-white rounded-xl p-6 border-t-4 border-t-navy border border-gray-100 cursor-pointer">
+        <div class="w-12 h-12 bg-navy/8 rounded-lg flex items-center justify-center mb-4">
+          <i data-lucide="scissors" class="w-6 h-6 text-navy"></i>
+        </div>
+        <h3 class="text-navy font-bold text-lg mb-2">Materiais Cirúrgicos</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Suturas, drenos, campos cirúrgicos, instrumental estéril e kits para sala de operação com rastreabilidade garantida.</p>
+      </article>
+
+      <article class="product-card bg-white rounded-xl p-6 border-t-4 border-t-teal border border-gray-100 cursor-pointer">
+        <div class="w-12 h-12 bg-teal/10 rounded-lg flex items-center justify-center mb-4">
+          <i data-lucide="syringe" class="w-6 h-6 text-teal-dark"></i>
+        </div>
+        <h3 class="text-navy font-bold text-lg mb-2">Insumos para Procedimentos</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Seringas, agulhas, cateteres, equipes de soro, scalps e materiais para acesso venoso de todas as marcas homologadas.</p>
+      </article>
+
+      <article class="product-card bg-white rounded-xl p-6 border-t-4 border-t-gold border border-gray-100 cursor-pointer">
+        <div class="w-12 h-12 bg-gold/10 rounded-lg flex items-center justify-center mb-4">
+          <i data-lucide="shield" class="w-6 h-6 text-gold-dark"></i>
+        </div>
+        <h3 class="text-navy font-bold text-lg mb-2">EPIs Hospitalares</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Luvas cirúrgicas e de procedimento, máscaras, aventais, gorros e todos os equipamentos de proteção individual certificados.</p>
+      </article>
+
+      <article class="product-card bg-white rounded-xl p-6 border-t-4 border-t-medical border border-gray-100 cursor-pointer">
+        <div class="w-12 h-12 bg-medical/10 rounded-lg flex items-center justify-center mb-4">
+          <i data-lucide="heart-pulse" class="w-6 h-6 text-medical"></i>
+        </div>
+        <h3 class="text-navy font-bold text-lg mb-2">Equipamentos Médicos</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Monitores, bombas de infusão, oxímetros, esfigmomanômetros e dispositivos de suporte clínico para UTI e enfermaria.</p>
+      </article>
+
+      <article class="product-card bg-white rounded-xl p-6 border-t-4 border-t-navy border border-gray-100 cursor-pointer">
+        <div class="w-12 h-12 bg-navy/8 rounded-lg flex items-center justify-center mb-4">
+          <i data-lucide="flask-conical" class="w-6 h-6 text-navy"></i>
+        </div>
+        <h3 class="text-navy font-bold text-lg mb-2">Materiais Laboratoriais</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Tubos de coleta, lâminas, reagentes, meios de cultura, ponteiras e consumíveis para laboratório de análises clínicas.</p>
+      </article>
+
+      <article class="product-card bg-white rounded-xl p-6 border-t-4 border-t-teal border border-gray-100 cursor-pointer">
+        <div class="w-12 h-12 bg-teal/10 rounded-lg flex items-center justify-center mb-4">
+          <i data-lucide="ambulance" class="w-6 h-6 text-teal-dark"></i>
+        </div>
+        <h3 class="text-navy font-bold text-lg mb-2">Kits de Emergência</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Kits montados para pronto-socorro, UTI móvel e resposta a emergência: desfibriladores, laringoscópios, bolsas-válvula e mais.</p>
+      </article>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center">
+      <a href="#contato"
+         class="inline-flex items-center gap-2 bg-navy text-white font-semibold px-8 py-3.5 rounded-md hover:bg-navy-light transition-colors cursor-pointer text-base">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        Ver Catálogo Completo
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+  DIFFERENTIALS SECTION
+============================================================ -->
+<section class="py-20 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 text-teal text-sm font-semibold uppercase tracking-widest mb-4">
+        <i data-lucide="star" class="w-4 h-4"></i>
+        Diferenciais
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mb-4">Por que escolher a Araya Medical?</h2>
+      <p class="text-gray-500 text-base">Nossa operação foi construída para nunca deixar um hospital sem o que precisa.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Block 1 -->
+      <div class="diff-block bg-slate-50 rounded-2xl p-8 border border-gray-100 cursor-default">
+        <div class="w-14 h-14 bg-teal rounded-xl flex items-center justify-center mb-6 shadow-md">
+          <i data-lucide="truck" class="w-7 h-7 text-white"></i>
+        </div>
+        <h3 class="text-navy font-bold text-xl mb-3">Entrega Expressa 24/7</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">
+          Frota própria com motos, carros, vans e caminhões. Entregamos inclusive em caráter de urgência — a qualquer hora do dia ou da noite, todos os dias do ano.
+        </p>
+        <div class="mt-6 pt-5 border-t border-gray-200 flex items-center gap-2 text-teal text-sm font-semibold">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          Urgência atendida em horas
+        </div>
+      </div>
+
+      <!-- Block 2 -->
+      <div class="diff-block bg-slate-50 rounded-2xl p-8 border border-gray-100 cursor-default">
+        <div class="w-14 h-14 bg-navy rounded-xl flex items-center justify-center mb-6 shadow-md">
+          <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
+        </div>
+        <h3 class="text-navy font-bold text-xl mb-3">Produtos Certificados</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">
+          Todos os produtos seguem rigorosamente as normas da ANVISA, com registro e rastreabilidade completos. Segurança e conformidade em cada entrega.
+        </p>
+        <div class="mt-6 pt-5 border-t border-gray-200 flex items-center gap-2 text-navy text-sm font-semibold">
+          <i data-lucide="badge-check" class="w-4 h-4"></i>
+          100% Rastreado e Registrado
+        </div>
+      </div>
+
+      <!-- Block 3 -->
+      <div class="diff-block bg-slate-50 rounded-2xl p-8 border border-gray-100 cursor-default">
+        <div class="w-14 h-14 bg-gold rounded-xl flex items-center justify-center mb-6 shadow-md">
+          <i data-lucide="handshake" class="w-7 h-7 text-white"></i>
+        </div>
+        <h3 class="text-navy font-bold text-xl mb-3">Parceria Estratégica</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">
+          19 anos de experiência com OSS e mais de 80 unidades de saúde atendidas em todo o Brasil. Nossa história é de comprometimento e resultados concretos.
+        </p>
+        <div class="mt-6 pt-5 border-t border-gray-200 flex items-center gap-2 text-gold-dark text-sm font-semibold">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          80+ unidades de saúde parceiras
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  TESTIMONIAL SECTION
+============================================================ -->
+<section class="py-20 lg:py-28 bg-navy relative overflow-hidden">
+
+  <!-- Background decoration -->
+  <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0px, rgba(255,255,255,0.1) 1px, transparent 1px, transparent 50px);"></div>
+  <div class="absolute -top-20 -right-20 w-72 h-72 bg-teal/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12">
+      <div class="inline-flex items-center gap-2 text-teal text-sm font-semibold uppercase tracking-widest mb-4">
+        <i data-lucide="quote" class="w-4 h-4"></i>
+        Depoimentos
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">O que nossos clientes dizem</h2>
+    </div>
+
+    <!-- Featured testimonial -->
+    <div class="max-w-3xl mx-auto">
+      <div class="testimonial-card bg-white rounded-2xl p-8 sm:p-10 shadow-2xl relative">
+
+        <!-- Quote icon -->
+        <div class="absolute -top-5 left-8 w-10 h-10 bg-gold rounded-full flex items-center justify-center shadow-md">
+          <i data-lucide="quote" class="w-5 h-5 text-white"></i>
+        </div>
+
+        <!-- Stars -->
+        <div class="flex gap-1 mb-6 pt-2">
+          <i data-lucide="star" class="w-5 h-5 text-gold fill-gold" style="fill:#f4a620;"></i>
+          <i data-lucide="star" class="w-5 h-5 text-gold fill-gold" style="fill:#f4a620;"></i>
+          <i data-lucide="star" class="w-5 h-5 text-gold fill-gold" style="fill:#f4a620;"></i>
+          <i data-lucide="star" class="w-5 h-5 text-gold fill-gold" style="fill:#f4a620;"></i>
+          <i data-lucide="star" class="w-5 h-5 text-gold fill-gold" style="fill:#f4a620;"></i>
+        </div>
+
+        <blockquote class="text-gray-700 text-lg sm:text-xl leading-relaxed font-light italic mb-8">
+          "Nos meus procedimentos preciso utilizar produtos de extrema confiabilidade e qualidade.
+          Escolhi a Araya Medical que sempre esteve pronta a atender seja qual for o dia e horário.
+          Profissionalismo e comprometimento que fazem a diferença."
+        </blockquote>
+
+        <!-- Author -->
+        <div class="flex items-center gap-4 pt-5 border-t border-gray-100">
+          <div class="w-12 h-12 bg-navy rounded-full flex items-center justify-center flex-shrink-0">
+            <i data-lucide="user" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <div class="text-navy font-bold text-base">Dr. Denis P. Pires</div>
+            <div class="text-gray-500 text-sm">Cirurgião Dentista — CRO 101002</div>
+          </div>
+          <div class="ml-auto hidden sm:flex items-center gap-1.5 bg-green-50 text-green-700 text-xs font-semibold px-3 py-1.5 rounded-full border border-green-200">
+            <i data-lucide="verified" class="w-3.5 h-3.5"></i>
+            Cliente Verificado
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+  CERTIFICATIONS SECTION
+============================================================ -->
+<section id="certificacoes" class="py-20 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 text-teal text-sm font-semibold uppercase tracking-widest mb-4">
+        <i data-lucide="award" class="w-4 h-4"></i>
+        Conformidade
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mb-4">Certificações e Conformidade</h2>
+      <p class="text-gray-500 text-base">Operamos com total transparência regulatória para garantir segurança a nossos parceiros e pacientes.</p>
+    </div>
+
+    <!-- Cert boxes -->
+    <div class="grid sm:grid-cols-3 gap-6 mb-14">
+
+      <div class="cert-box bg-white rounded-xl p-7 shadow-sm border border-gray-100 text-center cursor-default">
+        <div class="w-14 h-14 bg-navy/8 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="shield-check" class="w-7 h-7 text-navy"></i>
+        </div>
+        <h3 class="text-navy font-bold text-lg mb-2">ANVISA Registrado</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Fornecedor devidamente homologado e registrado perante a Agência Nacional de Vigilância Sanitária.</p>
+      </div>
+
+      <div class="cert-box bg-white rounded-xl p-7 shadow-sm border border-gray-100 text-center cursor-default">
+        <div class="w-14 h-14 bg-teal/10 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="badge-check" class="w-7 h-7 text-teal-dark"></i>
+        </div>
+        <h3 class="text-navy font-bold text-lg mb-2">Qualidade ISO</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Processos e produtos alinhados às normas ISO de qualidade e gestão para saúde, garantindo padrão de excelência.</p>
+      </div>
+
+      <div class="cert-box bg-white rounded-xl p-7 shadow-sm border border-gray-100 text-center cursor-default">
+        <div class="w-14 h-14 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="scan-line" class="w-7 h-7 text-gold-dark"></i>
+        </div>
+        <h3 class="text-navy font-bold text-lg mb-2">Rastreabilidade Total</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Sistema de rastreabilidade completo do lote à entrega, com documentação e certificados disponíveis a qualquer momento.</p>
+      </div>
+
+    </div>
+
+    <!-- Partner strip -->
+    <div class="bg-navy/5 rounded-2xl p-8 text-center border border-navy/10">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div class="w-12 h-12 bg-navy rounded-full flex items-center justify-center flex-shrink-0">
+          <i data-lucide="truck" class="w-6 h-6 text-teal"></i>
+        </div>
+        <div class="text-left">
+          <div class="text-navy font-bold text-lg">Parceiro Logístico Oficial: Araya Express</div>
+          <div class="text-gray-500 text-sm">Logística 24/7 com frota própria — motos, carros, vans e caminhões em todo o Brasil</div>
+        </div>
+        <a href="https://wa.me/5511485804877" target="_blank" rel="noopener"
+           class="sm:ml-auto flex-shrink-0 inline-flex items-center gap-2 bg-navy text-white font-semibold px-5 py-2.5 rounded-md hover:bg-navy-light transition-colors cursor-pointer text-sm">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          Saiba Mais
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+  CONTACT SECTION
+============================================================ -->
+<section id="contato" class="py-20 lg:py-28 bg-slate-50 cross-pattern">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section header -->
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 text-teal text-sm font-semibold uppercase tracking-widest mb-4">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        Fale Conosco
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mb-4">Entre em Contato</h2>
+      <p class="text-gray-500 text-base">Solicite um orçamento, catálogo ou tire suas dúvidas. Nossa equipe responde com agilidade.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10 xl:gap-16 items-start">
+
+      <!-- Form -->
+      <div class="bg-white rounded-2xl shadow-sm p-8 border border-gray-100">
+        <h3 class="text-navy font-bold text-xl mb-6">Envie sua Solicitação</h3>
+        <form action="#" method="POST" novalidate>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="nome" class="block text-sm font-semibold text-gray-700 mb-1.5">Nome <span class="text-red-500" aria-hidden="true">*</span></label>
+              <input
+                type="text" id="nome" name="nome" required
+                placeholder="Seu nome completo"
+                class="form-input w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-shadow"
+              />
+            </div>
+            <div>
+              <label for="empresa" class="block text-sm font-semibold text-gray-700 mb-1.5">Empresa</label>
+              <input
+                type="text" id="empresa" name="empresa"
+                placeholder="Nome do hospital / clínica"
+                class="form-input w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-shadow"
+              />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="telefone" class="block text-sm font-semibold text-gray-700 mb-1.5">Telefone <span class="text-red-500" aria-hidden="true">*</span></label>
+            <input
+              type="tel" id="telefone" name="telefone" required
+              placeholder="(11) 99999-9999"
+              class="form-input w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-shadow"
+            />
+          </div>
+
+          <div class="mb-4">
+            <label for="tipo" class="block text-sm font-semibold text-gray-700 mb-1.5">Tipo de Solicitação</label>
+            <select
+              id="tipo" name="tipo"
+              class="form-input w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 focus:outline-none transition-shadow bg-white cursor-pointer"
+            >
+              <option value="">Selecione uma opção</option>
+              <option value="orcamento">Orçamento</option>
+              <option value="catalogo">Catálogo</option>
+              <option value="parceria">Parceria</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="mb-6">
+            <label for="mensagem" class="block text-sm font-semibold text-gray-700 mb-1.5">Mensagem</label>
+            <textarea
+              id="mensagem" name="mensagem" rows="4"
+              placeholder="Descreva sua necessidade ou dúvida..."
+              class="form-input w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-shadow resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full flex items-center justify-center gap-2 bg-teal text-white font-bold py-3.5 px-6 rounded-lg hover:bg-teal-dark transition-colors cursor-pointer text-base focus-visible:outline-2 focus-visible:outline-teal"
+          >
+            <i data-lucide="send" class="w-5 h-5"></i>
+            Enviar Solicitação
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact info -->
+      <div class="flex flex-col gap-6">
+
+        <!-- Address -->
+        <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 flex gap-4">
+          <div class="w-11 h-11 bg-navy/8 rounded-lg flex items-center justify-center flex-shrink-0">
+            <i data-lucide="map-pin" class="w-5 h-5 text-navy"></i>
+          </div>
+          <div>
+            <div class="text-navy font-bold mb-1">Endereço</div>
+            <address class="not-italic text-gray-500 text-sm leading-relaxed">
+              Av. Vida Nova, 28 — Sala 1302 — Bloco B<br />
+              Jardim Maria Rosa, Taboão da Serra — SP<br />
+              CEP 06764-045
+            </address>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 flex gap-4">
+          <div class="w-11 h-11 bg-teal/10 rounded-lg flex items-center justify-center flex-shrink-0">
+            <i data-lucide="phone" class="w-5 h-5 text-teal-dark"></i>
+          </div>
+          <div>
+            <div class="text-navy font-bold mb-1">Telefone</div>
+            <a href="tel:+551148580487" class="text-gray-600 text-sm hover:text-teal transition-colors cursor-pointer font-medium">
+              +55 (11) 4858-0487
+            </a>
+            <div class="text-gray-400 text-xs mt-0.5">Clique para ligar</div>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/5511485804877?text=Olá%2C%20vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20orçamento." target="_blank" rel="noopener"
+           class="flex gap-4 items-center bg-green-500 hover:bg-green-600 rounded-2xl p-6 transition-colors cursor-pointer shadow-md group">
+          <div class="w-11 h-11 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+            <!-- WhatsApp SVG -->
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-white font-bold text-base group-hover:underline">Chamar no WhatsApp</div>
+            <div class="text-white/80 text-sm">+55 (11) 4858-0487 · Resposta imediata</div>
+          </div>
+          <i data-lucide="external-link" class="w-4 h-4 text-white/70 ml-auto flex-shrink-0"></i>
+        </a>
+
+        <!-- Business hours -->
+        <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 flex gap-4">
+          <div class="w-11 h-11 bg-gold/10 rounded-lg flex items-center justify-center flex-shrink-0">
+            <i data-lucide="clock" class="w-5 h-5 text-gold-dark"></i>
+          </div>
+          <div>
+            <div class="text-navy font-bold mb-2">Horário de Atendimento</div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2 text-sm">
+                <span class="w-2 h-2 bg-green-500 rounded-full flex-shrink-0"></span>
+                <span class="text-gray-600"><strong>Segunda a Sexta:</strong> 8h às 18h</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm">
+                <span class="w-2 h-2 bg-teal rounded-full flex-shrink-0"></span>
+                <span class="text-gray-600"><strong>Emergências:</strong> 24h / 7 dias</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  FOOTER
+============================================================ -->
+<footer class="bg-navy text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+      <!-- Col 1: Logo + tagline -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="bg-white/10 rounded-md px-3 py-2 flex items-center gap-2 border border-white/15">
+            <i data-lucide="cross" class="w-5 h-5 text-teal flex-shrink-0"></i>
+            <span class="text-white font-bold text-sm tracking-wide leading-none">ARAYA<br><span class="text-teal text-xs font-semibold tracking-widest">MEDICAL</span></span>
+          </div>
+        </div>
+        <p class="text-white/60 text-sm leading-relaxed mb-5 max-w-xs">
+          Fornecimento ágil e confiável de produtos e insumos médico-hospitalares — 24 horas por dia, 7 dias por semana.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-teal/30 transition-colors cursor-pointer" aria-label="LinkedIn">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+          <a href="https://wa.me/5511485804877" target="_blank" rel="noopener" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-green-500/30 transition-colors cursor-pointer" aria-label="WhatsApp">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="mailto:contato@arayamedical.com" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-teal/30 transition-colors cursor-pointer" aria-label="E-mail">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 2: Quick links -->
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-5">Links Rápidos</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#home"          class="text-white/60 hover:text-teal text-sm transition-colors cursor-pointer">Home</a></li>
+          <li><a href="#sobre"         class="text-white/60 hover:text-teal text-sm transition-colors cursor-pointer">Sobre Nós</a></li>
+          <li><a href="#produtos"      class="text-white/60 hover:text-teal text-sm transition-colors cursor-pointer">Produtos e Insumos</a></li>
+          <li><a href="#certificacoes" class="text-white/60 hover:text-teal text-sm transition-colors cursor-pointer">Certificações</a></li>
+          <li><a href="#contato"       class="text-white/60 hover:text-teal text-sm transition-colors cursor-pointer">Contato</a></li>
+          <li><a href="https://wa.me/5511485804877" target="_blank" rel="noopener" class="text-white/60 hover:text-teal text-sm transition-colors cursor-pointer">Solicitar Orçamento</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Contact -->
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-5">Contato</h4>
+        <ul class="space-y-3.5">
+          <li class="flex items-start gap-2.5 text-white/60 text-sm">
+            <i data-lucide="map-pin" class="w-4 h-4 text-teal flex-shrink-0 mt-0.5"></i>
+            <address class="not-italic leading-relaxed">
+              Av. Vida Nova, 28 — Sala 1302 — Bloco B<br />
+              Jardim Maria Rosa, Taboão da Serra — SP<br />
+              CEP 06764-045
+            </address>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="phone" class="w-4 h-4 text-teal flex-shrink-0"></i>
+            <a href="tel:+551148580487" class="text-white/60 hover:text-teal text-sm transition-colors cursor-pointer">+55 (11) 4858-0487</a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="mail" class="w-4 h-4 text-teal flex-shrink-0"></i>
+            <a href="mailto:contato@arayamedical.com" class="text-white/60 hover:text-teal text-sm transition-colors cursor-pointer">contato@arayamedical.com</a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="clock" class="w-4 h-4 text-teal flex-shrink-0"></i>
+            <span class="text-white/60 text-sm">Seg–Sex: 8h–18h | Emergências: 24/7</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p class="text-white/40 text-xs text-center sm:text-left">
+        &copy; 2024 Araya Medical. Todos os direitos reservados. Fornecedor de produtos médico-hospitalares.
+      </p>
+      <div class="flex items-center gap-1.5 text-white/30 text-xs">
+        <i data-lucide="shield" class="w-3 h-3"></i>
+        ANVISA Homologado
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+  FLOATING WHATSAPP BUTTON
+============================================================ -->
+<a
+  href="https://wa.me/5511485804877?text=Olá%2C%20vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20orçamento."
+  target="_blank"
+  rel="noopener"
+  class="wa-float fixed bottom-6 right-6 z-50 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-2xl"
+  aria-label="Chamar no WhatsApp"
+>
+  <!-- WhatsApp SVG -->
+  <svg class="w-9 h-9 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <!-- Notification badge -->
+  <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center shadow-md" aria-hidden="true">2</span>
+</a>
+
+<!-- ============================================================
+  JAVASCRIPT
+============================================================ -->
+<script>
+  // Initialize Lucide icons
+  lucide.createIcons();
+
+  // Sticky header shadow on scroll
+  const header = document.getElementById('main-header');
+  const onScroll = () => {
+    if (window.scrollY > 10) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIconOpen = document.getElementById('menu-icon-open');
+  const menuIconClose = document.getElementById('menu-icon-close');
+  let menuOpen = false;
+
+  menuToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+      mobileMenu.classList.remove('hidden');
+      mobileMenu.classList.add('open');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      menuIconOpen.classList.add('hidden');
+      menuIconClose.classList.remove('hidden');
+      menuToggle.setAttribute('aria-expanded', 'true');
+    } else {
+      mobileMenu.classList.remove('open');
+      mobileMenu.classList.add('hidden');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      mobileMenu.classList.add('hidden');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Active nav link on scroll (Intersection Observer)
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4, rootMargin: '-80px 0px 0px 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Form submission (demo — prevent default and show alert)
+  document.querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value.trim();
+    const tel  = document.getElementById('telefone').value.trim();
+    if (!nome || !tel) {
+      alert('Por favor, preencha ao menos Nome e Telefone.');
+      return;
+    }
+    alert('Solicitação enviada! Entraremos em contato em breve. Obrigado, ' + nome + '!');
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>
